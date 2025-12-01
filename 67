@@ -1,0 +1,39 @@
+import telebot
+import os
+import random
+TOKEN = "8495105232:AAFUUHShdzAlM_kSSvsS_DZFNW2epn5Jv1Q"
+
+print(os.listdir('images'))
+
+bot = telebot.TeleBot(TOKEN)
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, 'Привет! Я бот который умеет в мемы, наверноею Проверь - напиши комманду /mem')
+
+@bot.message_handler(commands = ['mem'])
+def send_mem(message):
+    random_img_name = random.choice(os.listdir('images'))
+
+    with open(f'images/{random_img_name}', 'rb') as f:
+        bot.send_photo(message.chat.id, f)
+
+bot.polling()
+
+
+
+@bot.message_handler(commands=["help"])
+def send_welcome(message):
+    bot.reply_to(message, ("команды бота 1/mem - вызывает мем, 2/duck - вызывает утку 3/ecology экологические проблемы (потом уберу)"))
+
+@bot.message_handler(commands=["ecology"])
+def duck(message):
+    bot.reply_to(message, ("ты выбрал тему экология, этот бот может рассказать какой мусор сколько разлогается. Чтобы узнать пропиши команду /garbage"))
+
+@bot.message_handler(commands=["garbage"])
+def duck(message):
+    bot.reply_to(message, ("про какой мусор хотите узнать? 1. /plastic 2./paper"))
+
+
+
+bot.polling()
